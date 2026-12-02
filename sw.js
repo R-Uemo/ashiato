@@ -1,5 +1,5 @@
-const V = "ashiato-shell-2";
-const SHELL = ["./", "index.html", "store.js", "manifest.webmanifest", "icon-a-192.png"];
+const V = "ashiato-shell-3";
+const SHELL = ["./", "index.html", "store.js", "manifest.webmanifest", "icon-b-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ashiato-shell-") && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
